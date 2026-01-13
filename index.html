@@ -1,0 +1,2052 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NSCLC Clinical Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0A2540;
+            --primary-light: #1a3a5c;
+            --accent: #00D4AA;
+            --accent-dim: #00b894;
+            --warning: #FF6B6B;
+            --warning-light: #ff8787;
+            --info: #4DABF7;
+            --success: #51CF66;
+            --bg: #0D1117;
+            --bg-card: #161B22;
+            --bg-elevated: #21262D;
+            --text: #E6EDF3;
+            --text-dim: #8B949E;
+            --border: #30363D;
+            --gradient-1: linear-gradient(135deg, #00D4AA 0%, #00B4D8 100%);
+            --gradient-2: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --shadow: 0 8px 32px rgba(0,0,0,0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 20px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--primary);
+        }
+
+        .header-title {
+            flex: 1;
+        }
+
+        .header-title h1 {
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .header-title span {
+            font-size: 11px;
+            color: var(--text-dim);
+            font-weight: 400;
+        }
+
+        /* Navigation */
+        .nav {
+            display: flex;
+            gap: 6px;
+            padding: 12px 16px;
+            background: var(--bg-card);
+            position: fixed;
+            top: 73px;
+            left: 0;
+            right: 0;
+            z-index: 99;
+            overflow-x: auto;
+            border-bottom: 1px solid var(--border);
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-btn {
+            flex-shrink: 0;
+            padding: 10px 16px;
+            border: none;
+            background: var(--bg-elevated);
+            color: var(--text-dim);
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .nav-btn.active {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .nav-btn:hover:not(.active) {
+            background: var(--primary-light);
+            color: var(--text);
+        }
+
+        /* Main Content */
+        .main {
+            padding: 140px 16px 100px;
+            max-width: 100%;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            border: 1px solid var(--border);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .card-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .card-icon.teal { background: rgba(0, 212, 170, 0.15); }
+        .card-icon.blue { background: rgba(77, 171, 247, 0.15); }
+        .card-icon.red { background: rgba(255, 107, 107, 0.15); }
+        .card-icon.purple { background: rgba(118, 75, 162, 0.15); }
+        .card-icon.orange { background: rgba(255, 154, 0, 0.15); }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        .card-subtitle {
+            font-size: 12px;
+            color: var(--text-dim);
+            margin-top: 2px;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-dim);
+            margin-bottom: 8px;
+        }
+
+        .form-select, .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: var(--text);
+            font-size: 15px;
+            font-family: inherit;
+            appearance: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .form-select:focus, .form-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(0, 212, 170, 0.1);
+        }
+
+        .select-wrapper {
+            position: relative;
+        }
+
+        .select-wrapper::after {
+            content: '▼';
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 10px;
+            color: var(--text-dim);
+            pointer-events: none;
+        }
+
+        /* Buttons */
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: var(--gradient-1);
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 20px rgba(0, 212, 170, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--bg-elevated);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        /* Results */
+        .result-box {
+            background: var(--bg-elevated);
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 16px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .result-box.warning {
+            border-left-color: var(--warning);
+            background: rgba(255, 107, 107, 0.1);
+        }
+
+        .result-box.info {
+            border-left-color: var(--info);
+        }
+
+        .result-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .result-text {
+            font-size: 14px;
+            color: var(--text-dim);
+            line-height: 1.6;
+        }
+
+        /* Tags */
+        .tag {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            margin: 4px;
+        }
+
+        .tag-teal { background: rgba(0, 212, 170, 0.15); color: var(--accent); }
+        .tag-blue { background: rgba(77, 171, 247, 0.15); color: var(--info); }
+        .tag-red { background: rgba(255, 107, 107, 0.15); color: var(--warning); }
+        .tag-purple { background: rgba(118, 75, 162, 0.2); color: #a78bfa; }
+        .tag-orange { background: rgba(255, 154, 0, 0.15); color: #ff9a00; }
+
+        /* Options Grid */
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .option-btn {
+            padding: 14px 12px;
+            background: var(--bg-elevated);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .option-btn.selected {
+            border-color: var(--accent);
+            background: rgba(0, 212, 170, 0.1);
+            color: var(--accent);
+        }
+
+        .option-btn:hover:not(.selected) {
+            border-color: var(--text-dim);
+        }
+
+        /* Staging Table */
+        .stage-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+            font-size: 13px;
+        }
+
+        .stage-table th, .stage-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .stage-table th {
+            background: var(--bg-elevated);
+            color: var(--text-dim);
+            font-weight: 500;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stage-table tr:hover {
+            background: var(--bg-elevated);
+        }
+
+        /* Biomarker Cards */
+        .biomarker-card {
+            background: var(--bg-elevated);
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+        }
+
+        .biomarker-card:hover {
+            border-color: var(--border);
+            transform: translateX(4px);
+        }
+
+        .biomarker-card.expanded {
+            border-color: var(--accent);
+        }
+
+        .biomarker-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .biomarker-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .biomarker-name {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .biomarker-freq {
+            font-size: 12px;
+            color: var(--text-dim);
+        }
+
+        .biomarker-arrow {
+            color: var(--text-dim);
+            transition: transform 0.2s ease;
+        }
+
+        .biomarker-card.expanded .biomarker-arrow {
+            transform: rotate(90deg);
+        }
+
+        .biomarker-details {
+            display: none;
+            padding: 16px;
+            background: var(--bg);
+            border-radius: 0 0 12px 12px;
+            margin-top: -10px;
+            margin-bottom: 10px;
+            border: 1px solid var(--border);
+            border-top: none;
+        }
+
+        .biomarker-details.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .therapy-item {
+            padding: 10px 12px;
+            background: var(--bg-elevated);
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        .therapy-item strong {
+            color: var(--accent);
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 24px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -20px;
+            top: 4px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 2px solid var(--bg-card);
+        }
+
+        .timeline-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .timeline-text {
+            font-size: 13px;
+            color: var(--text-dim);
+            line-height: 1.5;
+        }
+
+        /* Info Boxes */
+        .info-box {
+            background: rgba(77, 171, 247, 0.1);
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 16px;
+            border-left: 4px solid var(--info);
+        }
+
+        .info-box p {
+            font-size: 13px;
+            line-height: 1.6;
+            color: var(--text-dim);
+        }
+
+        /* Risk Indicator */
+        .risk-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+        }
+
+        .risk-indicator.low {
+            background: rgba(81, 207, 102, 0.15);
+            border: 1px solid rgba(81, 207, 102, 0.3);
+        }
+
+        .risk-indicator.moderate {
+            background: rgba(255, 193, 7, 0.15);
+            border: 1px solid rgba(255, 193, 7, 0.3);
+        }
+
+        .risk-indicator.high {
+            background: rgba(255, 107, 107, 0.15);
+            border: 1px solid rgba(255, 107, 107, 0.3);
+        }
+
+        .risk-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .risk-indicator.low .risk-dot { background: var(--success); }
+        .risk-indicator.moderate .risk-dot { background: #ffc107; }
+        .risk-indicator.high .risk-dot { background: var(--warning); }
+
+        /* Accordion */
+        .accordion-item {
+            background: var(--bg-elevated);
+            border-radius: 12px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            padding: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: background 0.2s ease;
+        }
+
+        .accordion-header:hover {
+            background: var(--primary-light);
+        }
+
+        .accordion-title {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .accordion-content {
+            display: none;
+            padding: 0 16px 16px;
+        }
+
+        .accordion-content.show {
+            display: block;
+        }
+
+        /* Responsive Tables */
+        .table-wrapper {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin: 0 -20px;
+            padding: 0 20px;
+        }
+
+        /* Footer Navigation */
+        .footer-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+            padding: 10px 16px 20px;
+            display: flex;
+            justify-content: space-around;
+            z-index: 100;
+        }
+
+        .footer-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 8px 16px;
+            background: transparent;
+            border: none;
+            color: var(--text-dim);
+            font-size: 10px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .footer-btn.active {
+            color: var(--accent);
+        }
+
+        .footer-btn-icon {
+            font-size: 20px;
+        }
+
+        /* Animations */
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Hide scrollbars but allow scrolling */
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Flowchart styles */
+        .flowchart {
+            padding: 10px 0;
+        }
+
+        .flow-step {
+            background: var(--bg-elevated);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .flow-step::after {
+            content: '↓';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--text-dim);
+            font-size: 16px;
+        }
+
+        .flow-step:last-child::after {
+            display: none;
+        }
+
+        .flow-step-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+
+        .flow-step-text {
+            font-size: 13px;
+            color: var(--text-dim);
+        }
+
+        .flow-branch {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .flow-branch-item {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .flow-branch-item.positive {
+            border-color: var(--success);
+        }
+
+        .flow-branch-item.negative {
+            border-color: var(--warning);
+        }
+
+        /* Badge */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .badge-success { background: rgba(81, 207, 102, 0.15); color: var(--success); }
+        .badge-warning { background: rgba(255, 107, 107, 0.15); color: var(--warning); }
+        .badge-info { background: rgba(77, 171, 247, 0.15); color: var(--info); }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">LC</div>
+            <div class="header-title">
+                <h1>NSCLC Clinical Guide</h1>
+                <span>Based on NCCN Guidelines v3.2023</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav hide-scrollbar">
+        <button class="nav-btn active" data-section="home">Inicio</button>
+        <button class="nav-btn" data-section="nodule">Nódulo</button>
+        <button class="nav-btn" data-section="staging">Estadificación</button>
+        <button class="nav-btn" data-section="biomarkers">Biomarcadores</button>
+        <button class="nav-btn" data-section="treatment">Tratamiento</button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon teal">🫁</div>
+                    <div>
+                        <div class="card-title">Guía de Apoyo Diagnóstico</div>
+                        <div class="card-subtitle">Cáncer de Pulmón No Microcítico</div>
+                    </div>
+                </div>
+                <p style="font-size: 14px; color: var(--text-dim); line-height: 1.6; margin-bottom: 16px;">
+                    Herramienta clínica basada en las guías NCCN 2023 para el diagnóstico y manejo del NSCLC. 
+                    Selecciona una categoría para comenzar la evaluación.
+                </p>
+                <div class="options-grid">
+                    <div class="option-btn" onclick="navigateTo('nodule')">
+                        <span style="font-size: 24px; display: block; margin-bottom: 8px;">📊</span>
+                        Evaluar Nódulo
+                    </div>
+                    <div class="option-btn" onclick="navigateTo('staging')">
+                        <span style="font-size: 24px; display: block; margin-bottom: 8px;">📋</span>
+                        Estadificación
+                    </div>
+                    <div class="option-btn" onclick="navigateTo('biomarkers')">
+                        <span style="font-size: 24px; display: block; margin-bottom: 8px;">🧬</span>
+                        Biomarcadores
+                    </div>
+                    <div class="option-btn" onclick="navigateTo('treatment')">
+                        <span style="font-size: 24px; display: block; margin-bottom: 8px;">💊</span>
+                        Tratamiento
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon blue">📌</div>
+                    <div>
+                        <div class="card-title">Puntos Clave</div>
+                        <div class="card-subtitle">NCCN 2023 Updates</div>
+                    </div>
+                </div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-title">Test Molecular Obligatorio</div>
+                        <div class="timeline-text">EGFR, ALK, ROS1, BRAF, KRAS, NTRK, MET, RET, HER2 en adenocarcinoma avanzado</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-title">Terapia Neoadyuvante</div>
+                        <div class="timeline-text">Nivolumab + quimio para tumores ≥4cm o N+ sin contraindicaciones</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-title">Osimertinib Adyuvante</div>
+                        <div class="timeline-text">Aprobado para EGFR+ estadios IB-IIIA post-cirugía</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-title">PD-L1 Testing</div>
+                        <div class="timeline-text">Categoría 1 para todos los pacientes con enfermedad avanzada</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <p><strong>⚠️ Aviso:</strong> Esta herramienta es de apoyo clínico. Las decisiones terapéuticas deben ser tomadas en un contexto multidisciplinar.</p>
+            </div>
+        </section>
+
+        <!-- Nodule Evaluation Section -->
+        <section id="nodule" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon teal">🔍</div>
+                    <div>
+                        <div class="card-title">Evaluación de Nódulo Pulmonar</div>
+                        <div class="card-subtitle">Basado en Fleischner Society Guidelines</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Tipo de Nódulo</label>
+                    <div class="options-grid">
+                        <button class="option-btn" data-group="nodule-type" data-value="solid" onclick="selectOption(this)">Sólido</button>
+                        <button class="option-btn" data-group="nodule-type" data-value="ground-glass" onclick="selectOption(this)">Ground Glass</button>
+                        <button class="option-btn" data-group="nodule-type" data-value="part-solid" onclick="selectOption(this)">Part-Solid</button>
+                        <button class="option-btn" data-group="nodule-type" data-value="multiple" onclick="selectOption(this)">Múltiples</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Tamaño del Nódulo</label>
+                    <div class="select-wrapper">
+                        <select class="form-select" id="nodule-size">
+                            <option value="">Seleccionar tamaño...</option>
+                            <option value="<6mm">&lt;6 mm</option>
+                            <option value="6-8mm">6-8 mm</option>
+                            <option value=">8mm">&gt;8 mm</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Perfil de Riesgo del Paciente</label>
+                    <div class="options-grid">
+                        <button class="option-btn" data-group="risk" data-value="low" onclick="selectOption(this)">Bajo Riesgo</button>
+                        <button class="option-btn" data-group="risk" data-value="high" onclick="selectOption(this)">Alto Riesgo</button>
+                    </div>
+                    <p style="font-size: 11px; color: var(--text-dim); margin-top: 8px;">
+                        Alto riesgo: fumador, antecedentes familiares, exposición a asbesto/radón, EPOC
+                    </p>
+                </div>
+
+                <button class="btn btn-primary" onclick="evaluateNodule()">
+                    Evaluar Seguimiento
+                </button>
+
+                <div id="nodule-result"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon orange">⚠️</div>
+                    <div>
+                        <div class="card-title">Factores de Riesgo</div>
+                        <div class="card-subtitle">Evaluar en cada paciente</div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span class="accordion-title">Factores del Paciente</span>
+                        <span>▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <ul style="font-size: 13px; color: var(--text-dim); padding-left: 16px; line-height: 1.8;">
+                            <li>Edad avanzada</li>
+                            <li>Historia de tabaquismo (paquetes-año)</li>
+                            <li>Antecedentes de cáncer previo</li>
+                            <li>Historia familiar de cáncer de pulmón</li>
+                            <li>Exposición ocupacional (asbesto, radón, uranio)</li>
+                            <li>EPOC o fibrosis pulmonar</li>
+                            <li>Exposición a agentes infecciosos</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span class="accordion-title">Factores Radiológicos</span>
+                        <span>▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <ul style="font-size: 13px; color: var(--text-dim); padding-left: 16px; line-height: 1.8;">
+                            <li>Tamaño del nódulo</li>
+                            <li>Morfología y densidad</li>
+                            <li>Cambio respecto a estudio previo <span class="badge badge-warning">Más importante</span></li>
+                            <li>Localización (central vs periférica)</li>
+                            <li>Captación de FDG en PET/CT</li>
+                            <li>Anomalías parenquimatosas asociadas</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Staging Section -->
+        <section id="staging" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon purple">📋</div>
+                    <div>
+                        <div class="card-title">Calculadora de Estadio TNM</div>
+                        <div class="card-subtitle">8th Edition AJCC/UICC</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Tumor (T)</label>
+                    <div class="select-wrapper">
+                        <select class="form-select" id="t-stage" onchange="calculateStage()">
+                            <option value="">Seleccionar T...</option>
+                            <option value="T1a">T1a (≤1 cm)</option>
+                            <option value="T1b">T1b (>1-2 cm)</option>
+                            <option value="T1c">T1c (>2-3 cm)</option>
+                            <option value="T2a">T2a (>3-4 cm)</option>
+                            <option value="T2b">T2b (>4-5 cm)</option>
+                            <option value="T3">T3 (>5-7 cm o invasión local)</option>
+                            <option value="T4">T4 (>7 cm o invasión órganos adyacentes)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Ganglios (N)</label>
+                    <div class="select-wrapper">
+                        <select class="form-select" id="n-stage" onchange="calculateStage()">
+                            <option value="">Seleccionar N...</option>
+                            <option value="N0">N0 (Sin metástasis ganglionares)</option>
+                            <option value="N1">N1 (Ipsilateral peribronquial/hiliar)</option>
+                            <option value="N2">N2 (Ipsilateral mediastínico)</option>
+                            <option value="N3">N3 (Contralateral o supraclavicular)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Metástasis (M)</label>
+                    <div class="select-wrapper">
+                        <select class="form-select" id="m-stage" onchange="calculateStage()">
+                            <option value="">Seleccionar M...</option>
+                            <option value="M0">M0 (Sin metástasis)</option>
+                            <option value="M1a">M1a (Nódulo contralateral, derrame pleural/pericárdico)</option>
+                            <option value="M1b">M1b (Metástasis única extratotácica)</option>
+                            <option value="M1c">M1c (Múltiples metástasis extratotácicas)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="stage-result"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon blue">📊</div>
+                    <div>
+                        <div class="card-title">Tabla de Estadificación</div>
+                        <div class="card-subtitle">Resumen por estadios</div>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table class="stage-table">
+                        <thead>
+                            <tr>
+                                <th>Estadio</th>
+                                <th>TNM</th>
+                                <th>Supervivencia 5a</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="tag tag-teal">IA1</span></td>
+                                <td>T1a N0 M0</td>
+                                <td>92%</td>
+                            </tr>
+                            <tr>
+                                <td><span class="tag tag-teal">IA2</span></td>
+                                <td>T1b N0 M0</td>
+                                <td>83%</td>
+                            </tr>
+                            <tr>
+                                <td><span class="tag tag-teal">IA3</span></td>
+                                <td>T1c N0 M0</td>
+                                <td>77%</td>
+                            </tr>
+                            <tr>
+                                <td><span class="tag tag-blue">IB</span></td>
+                                <td>T2a N0 M0</td>
+                                <td>68%</td>
+                            </tr>
+                            <tr>
+                                <td><span class="tag tag-blue">IIA</span></td>
+                                <td>T2b N0 M0</td>
+                                <td>60%</td>
+                            </tr>
+                            <tr>
+                                <td><span class="tag tag-orange">IIB</span></td>
+                                <td>T1-2 N1, T3 N0</td>
+                                <td>53%</td>
+                            </tr>
+                            <tr>
+                                <td><span class="tag tag-orange">IIIA</span></td>
+                                <td>T1-2 N2, T3-4 N1</td>
+                                <td>36%</td>
+                            </tr>
+                            <tr>
+                                <td><span class="tag tag-red">IIIB</span></td>
+                                <td>T1-2 N3, T3-4 N2</td>
+                                <td>26%</td>
+                            </tr>
+                            <tr>
+                                <td><span class="tag tag-red">IIIC</span></td>
+                                <td>T3-4 N3</td>
+                                <td>13%</td>
+                            </tr>
+                            <tr>
+                                <td><span class="tag tag-red">IVA</span></td>
+                                <td>M1a, M1b</td>
+                                <td>10%</td>
+                            </tr>
+                            <tr>
+                                <td><span class="tag tag-red">IVB</span></td>
+                                <td>M1c</td>
+                                <td>0-1%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon teal">🔬</div>
+                    <div>
+                        <div class="card-title">Workup Diagnóstico</div>
+                        <div class="card-subtitle">Por estadio clínico</div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span class="accordion-title">Estadio I-II (Operable)</span>
+                        <span>▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <ul style="font-size: 13px; color: var(--text-dim); padding-left: 16px; line-height: 2;">
+                            <li>✓ TC tórax con contraste</li>
+                            <li>✓ PET/CT (base cráneo a rodillas)</li>
+                            <li>✓ Broncoscopia</li>
+                            <li>✓ Evaluación mediastínica patológica</li>
+                            <li>✓ Pruebas función pulmonar</li>
+                            <li>✓ RM cerebral (estadio II)</li>
+                            <li>○ Biopsia preoperatoria (opcional en IA)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span class="accordion-title">Estadio III</span>
+                        <span>▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <ul style="font-size: 13px; color: var(--text-dim); padding-left: 16px; line-height: 2;">
+                            <li>✓ TC tórax con contraste</li>
+                            <li>✓ PET/CT</li>
+                            <li>✓ RM cerebral con contraste</li>
+                            <li>✓ Confirmación histológica N2/N3</li>
+                            <li>✓ Test molecular (EGFR, ALK)</li>
+                            <li>✓ PD-L1</li>
+                            <li>✓ Evaluación multidisciplinar</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span class="accordion-title">Estadio IV</span>
+                        <span>▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <ul style="font-size: 13px; color: var(--text-dim); padding-left: 16px; line-height: 2;">
+                            <li>✓ TC tórax/abdomen con contraste</li>
+                            <li>✓ PET/CT</li>
+                            <li>✓ RM cerebral con contraste</li>
+                            <li>✓ <strong>Panel molecular completo</strong></li>
+                            <li>✓ PD-L1 (categoría 1)</li>
+                            <li>✓ Biopsia de sitio metastásico si posible</li>
+                            <li>✓ Integrar cuidados paliativos</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Biomarkers Section -->
+        <section id="biomarkers" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon teal">🧬</div>
+                    <div>
+                        <div class="card-title">Biomarcadores Accionables</div>
+                        <div class="card-subtitle">Testing obligatorio en NSCLC avanzado</div>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <p><strong>📋 Recomendación NCCN:</strong> Panel molecular amplio (NGS) recomendado para todos los adenocarcinomas avanzados. Testing recomendado también en escamoso según perfil.</p>
+                </div>
+
+                <div class="biomarker-card" onclick="toggleBiomarker(this)">
+                    <div class="biomarker-icon" style="background: rgba(255, 107, 107, 0.15); color: var(--warning);">EG</div>
+                    <div class="biomarker-info">
+                        <div class="biomarker-name">EGFR</div>
+                        <div class="biomarker-freq">10-15% (Caucásicos) | 30-50% (Asiáticos)</div>
+                    </div>
+                    <span class="biomarker-arrow">→</span>
+                </div>
+                <div class="biomarker-details" data-biomarker="EGFR">
+                    <div class="therapy-item">
+                        <strong>1ª Línea (exon 19del/L858R):</strong><br>
+                        Osimertinib (preferido, cat. 1)<br>
+                        Erlotinib, Afatinib, Gefitinib, Dacomitinib
+                    </div>
+                    <div class="therapy-item">
+                        <strong>Mutaciones raras (S768I, L861Q, G719X):</strong><br>
+                        Afatinib u Osimertinib (preferidos)
+                    </div>
+                    <div class="therapy-item">
+                        <strong>Inserción exón 20:</strong><br>
+                        Amivantamab-vmjw o Mobocertinib (post 1ª línea)
+                    </div>
+                    <div class="therapy-item">
+                        <strong>Adyuvante (IB-IIIA, R0):</strong><br>
+                        Osimertinib post-quimioterapia
+                    </div>
+                </div>
+
+                <div class="biomarker-card" onclick="toggleBiomarker(this)">
+                    <div class="biomarker-icon" style="background: rgba(77, 171, 247, 0.15); color: var(--info);">AL</div>
+                    <div class="biomarker-info">
+                        <div class="biomarker-name">ALK</div>
+                        <div class="biomarker-freq">3-7% (más frecuente en no fumadores)</div>
+                    </div>
+                    <span class="biomarker-arrow">→</span>
+                </div>
+                <div class="biomarker-details" data-biomarker="ALK">
+                    <div class="therapy-item">
+                        <strong>1ª Línea:</strong><br>
+                        Alectinib, Brigatinib, o Lorlatinib (preferidos, cat. 1)<br>
+                        Ceritinib (otra opción recomendada)<br>
+                        Crizotinib (circunstancias específicas)
+                    </div>
+                    <div class="therapy-item">
+                        <strong>Progresión en ALK-TKI 2ª gen:</strong><br>
+                        Lorlatinib (especialmente si G1202R)
+                    </div>
+                    <div class="therapy-item">
+                        <strong>Metástasis cerebrales:</strong><br>
+                        Alectinib, Brigatinib o Lorlatinib (buena penetración SNC)
+                    </div>
+                </div>
+
+                <div class="biomarker-card" onclick="toggleBiomarker(this)">
+                    <div class="biomarker-icon" style="background: rgba(118, 75, 162, 0.2); color: #a78bfa;">RO</div>
+                    <div class="biomarker-info">
+                        <div class="biomarker-name">ROS1</div>
+                        <div class="biomarker-freq">1-2%</div>
+                    </div>
+                    <span class="biomarker-arrow">→</span>
+                </div>
+                <div class="biomarker-details" data-biomarker="ROS1">
+                    <div class="therapy-item">
+                        <strong>1ª Línea:</strong><br>
+                        Entrectinib o Crizotinib (preferidos)<br>
+                        Ceritinib (otra opción)
+                    </div>
+                    <div class="therapy-item">
+                        <strong>Con metástasis SNC:</strong><br>
+                        Entrectinib (preferido por penetración SNC)
+                    </div>
+                    <div class="therapy-item">
+                        <strong>Progresión:</strong><br>
+                        Lorlatinib
+                    </div>
+                </div>
+
+                <div class="biomarker-card" onclick="toggleBiomarker(this)">
+                    <div class="biomarker-icon" style="background: rgba(255, 154, 0, 0.15); color: #ff9a00;">KR</div>
+                    <div class="biomarker-info">
+                        <div class="biomarker-name">KRAS G12C</div>
+                        <div class="biomarker-freq">~13% (más común en fumadores)</div>
+                    </div>
+                    <span class="biomarker-arrow">→</span>
+                </div>
+                <div class="biomarker-details" data-biomarker="KRAS">
+                    <div class="therapy-item">
+                        <strong>2ª Línea y posterior:</strong><br>
+                        Sotorasib o Adagrasib<br>
+                        (No intercambiar entre ellos al progresar)
+                    </div>
+                    <div class="therapy-item">
+                        <strong>1ª Línea:</strong><br>
+                        Quimio + inmunoterapia estándar<br>
+                        (No hay TKI aprobado en 1ª línea)
+                    </div>
+                </div>
+
+                <div class="biomarker-card" onclick="toggleBiomarker(this)">
+                    <div class="biomarker-icon" style="background: rgba(81, 207, 102, 0.15); color: var(--success);">BR</div>
+                    <div class="biomarker-info">
+                        <div class="biomarker-name">BRAF V600E</div>
+                        <div class="biomarker-freq">1-2%</div>
+                    </div>
+                    <span class="biomarker-arrow">→</span>
+                </div>
+                <div class="biomarker-details" data-biomarker="BRAF">
+                    <div class="therapy-item">
+                        <strong>1ª Línea:</strong><br>
+                        Dabrafenib + Trametinib (preferido)
+                    </div>
+                    <div class="therapy-item">
+                        <strong>Alternativas:</strong><br>
+                        Vemurafenib o Dabrafenib monoterapia<br>
+                        (si combinación no tolerada)
+                    </div>
+                </div>
+
+                <div class="biomarker-card" onclick="toggleBiomarker(this)">
+                    <div class="biomarker-icon" style="background: rgba(255, 107, 107, 0.15); color: var(--warning);">ME</div>
+                    <div class="biomarker-info">
+                        <div class="biomarker-name">MET exón 14 skipping</div>
+                        <div class="biomarker-freq">3-4%</div>
+                    </div>
+                    <span class="biomarker-arrow">→</span>
+                </div>
+                <div class="biomarker-details" data-biomarker="MET">
+                    <div class="therapy-item">
+                        <strong>1ª Línea o posterior:</strong><br>
+                        Capmatinib o Tepotinib (preferidos)<br>
+                        Crizotinib (circunstancias específicas)
+                    </div>
+                </div>
+
+                <div class="biomarker-card" onclick="toggleBiomarker(this)">
+                    <div class="biomarker-icon" style="background: rgba(77, 171, 247, 0.15); color: var(--info);">RE</div>
+                    <div class="biomarker-info">
+                        <div class="biomarker-name">RET</div>
+                        <div class="biomarker-freq">1-2%</div>
+                    </div>
+                    <span class="biomarker-arrow">→</span>
+                </div>
+                <div class="biomarker-details" data-biomarker="RET">
+                    <div class="therapy-item">
+                        <strong>1ª Línea o posterior:</strong><br>
+                        Selpercatinib o Pralsetinib (preferidos)<br>
+                        Cabozantinib (circunstancias específicas)
+                    </div>
+                </div>
+
+                <div class="biomarker-card" onclick="toggleBiomarker(this)">
+                    <div class="biomarker-icon" style="background: rgba(118, 75, 162, 0.2); color: #a78bfa;">NT</div>
+                    <div class="biomarker-info">
+                        <div class="biomarker-name">NTRK 1/2/3</div>
+                        <div class="biomarker-freq">&lt;1%</div>
+                    </div>
+                    <span class="biomarker-arrow">→</span>
+                </div>
+                <div class="biomarker-details" data-biomarker="NTRK">
+                    <div class="therapy-item">
+                        <strong>1ª Línea o posterior:</strong><br>
+                        Larotrectinib o Entrectinib (preferidos)
+                    </div>
+                </div>
+
+                <div class="biomarker-card" onclick="toggleBiomarker(this)">
+                    <div class="biomarker-icon" style="background: rgba(255, 154, 0, 0.15); color: #ff9a00;">H2</div>
+                    <div class="biomarker-info">
+                        <div class="biomarker-name">HER2 (ERBB2)</div>
+                        <div class="biomarker-freq">2-4%</div>
+                    </div>
+                    <span class="biomarker-arrow">→</span>
+                </div>
+                <div class="biomarker-details" data-biomarker="HER2">
+                    <div class="therapy-item">
+                        <strong>2ª Línea y posterior:</strong><br>
+                        Fam-trastuzumab deruxtecan (preferido)<br>
+                        Ado-trastuzumab emtansine
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon blue">📊</div>
+                    <div>
+                        <div class="card-title">PD-L1 e Inmunoterapia</div>
+                        <div class="card-subtitle">Testing categoría 1</div>
+                    </div>
+                </div>
+
+                <div class="flow-step" style="margin-bottom: 0;">
+                    <div class="flow-step-title">PD-L1 Testing Obligatorio</div>
+                    <div class="flow-step-text">Para todos los pacientes con NSCLC avanzado/metastásico antes de iniciar tratamiento</div>
+                    
+                    <div class="flow-branch" style="margin-top: 16px;">
+                        <div class="flow-branch-item">
+                            <strong style="color: var(--success);">PD-L1 ≥50%</strong>
+                            <p style="font-size: 11px; margin-top: 4px; color: var(--text-dim);">Pembrolizumab monoterapia o Combo</p>
+                        </div>
+                        <div class="flow-branch-item">
+                            <strong style="color: var(--info);">PD-L1 1-49%</strong>
+                            <p style="font-size: 11px; margin-top: 4px; color: var(--text-dim);">Quimio + Inmunoterapia</p>
+                        </div>
+                    </div>
+                    <div class="flow-branch" style="margin-top: 10px;">
+                        <div class="flow-branch-item" style="grid-column: span 2;">
+                            <strong style="color: var(--warning);">PD-L1 &lt;1%</strong>
+                            <p style="font-size: 11px; margin-top: 4px; color: var(--text-dim);">Quimio + Inmunoterapia (beneficio menor de monoterapia ICI)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-box" style="margin-top: 16px;">
+                    <p><strong>⚠️ Importante:</strong> Pacientes con EGFR/ALK+ tienen menor beneficio de inmunoterapia. Priorizar terapia dirigida.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Treatment Section -->
+        <section id="treatment" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon teal">💊</div>
+                    <div>
+                        <div class="card-title">Algoritmo de Tratamiento</div>
+                        <div class="card-subtitle">Selecciona el estadio del paciente</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Estadio</label>
+                    <div class="select-wrapper">
+                        <select class="form-select" id="treatment-stage" onchange="showTreatment()">
+                            <option value="">Seleccionar estadio...</option>
+                            <option value="IA">Estadio IA (T1abc, N0)</option>
+                            <option value="IB-II">Estadio IB-II</option>
+                            <option value="IIIA">Estadio IIIA</option>
+                            <option value="IIIB-C">Estadio IIIB-C</option>
+                            <option value="IV">Estadio IV</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="treatment-content"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon purple">⚗️</div>
+                    <div>
+                        <div class="card-title">Terapia Perioperatoria</div>
+                        <div class="card-subtitle">Neoadyuvante y Adyuvante</div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span class="accordion-title">Neoadyuvante (Pre-cirugía)</span>
+                        <span>▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="therapy-item">
+                            <strong>Candidatos a ICI:</strong><br>
+                            Nivolumab + Quimioterapia platino (tumores ≥4cm o N+)
+                        </div>
+                        <div class="therapy-item">
+                            <strong>NO candidatos a ICI:</strong><br>
+                            Quimioterapia basada en platino x 3-4 ciclos
+                        </div>
+                        <div class="info-box" style="margin-top: 12px;">
+                            <p>Contraindicaciones ICI: enfermedad autoinmune activa, uso de inmunosupresores, EGFR/ALK+</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span class="accordion-title">Adyuvante (Post-cirugía)</span>
+                        <span>▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="therapy-item">
+                            <strong>EGFR+ (exon 19del/L858R):</strong><br>
+                            Osimertinib x 3 años (estadios IB-IIIA, post-quimio)
+                        </div>
+                        <div class="therapy-item">
+                            <strong>PD-L1 ≥1%, EGFR/ALK negativo:</strong><br>
+                            Atezolizumab x 1 año (estadios II-IIIA, post-quimio)
+                        </div>
+                        <div class="therapy-item">
+                            <strong>PD-L1 cualquier valor, EGFR/ALK negativo:</strong><br>
+                            Pembrolizumab x 1 año (estadios II-IIIA, post-quimio)
+                        </div>
+                        <div class="therapy-item">
+                            <strong>Quimioterapia adyuvante:</strong><br>
+                            Cisplatino + Vinorelbina/Docetaxel/Gemcitabina/Pemetrexed<br>
+                            4 ciclos (estadios II-IIIA, alto riesgo IB)
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon orange">🎯</div>
+                    <div>
+                        <div class="card-title">Regímenes de Quimio-Inmunoterapia</div>
+                        <div class="card-subtitle">Primera línea en enfermedad avanzada</div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span class="accordion-title">Adenocarcinoma</span>
+                        <span>▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="therapy-item">
+                            <strong>PD-L1 ≥50%:</strong><br>
+                            • Pembrolizumab monoterapia<br>
+                            • Atezolizumab monoterapia<br>
+                            • Cemiplimab monoterapia
+                        </div>
+                        <div class="therapy-item">
+                            <strong>PD-L1 &lt;50% o cualquier PD-L1:</strong><br>
+                            • Pembrolizumab + Carbo/Pemetrexed<br>
+                            • Atezolizumab + Carbo/Paclitaxel/Bevacizumab<br>
+                            • Nivolumab + Ipilimumab + Quimio
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span class="accordion-title">Escamoso</span>
+                        <span>▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="therapy-item">
+                            <strong>PD-L1 ≥50%:</strong><br>
+                            • Pembrolizumab monoterapia<br>
+                            • Cemiplimab monoterapia
+                        </div>
+                        <div class="therapy-item">
+                            <strong>Cualquier PD-L1:</strong><br>
+                            • Pembrolizumab + Carbo/Paclitaxel o nab-Paclitaxel<br>
+                            • Nivolumab + Ipilimumab ± Quimio
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon red">☢️</div>
+                    <div>
+                        <div class="card-title">Radioterapia</div>
+                        <div class="card-subtitle">Indicaciones principales</div>
+                    </div>
+                </div>
+
+                <div class="therapy-item">
+                    <strong>SABR (Stereotactic Ablative RT):</strong><br>
+                    Estadio I inoperable, oligometástasis
+                </div>
+                <div class="therapy-item">
+                    <strong>Quimio-Radioterapia Concurrente:</strong><br>
+                    Estadio III no resecable → Durvalumab consolidación
+                </div>
+                <div class="therapy-item">
+                    <strong>RT Paliativa:</strong><br>
+                    Metástasis óseas, cerebrales, obstrucción bronquial
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Navigation -->
+    <nav class="footer-nav">
+        <button class="footer-btn active" data-section="home" onclick="navigateTo('home')">
+            <span class="footer-btn-icon">🏠</span>
+            Inicio
+        </button>
+        <button class="footer-btn" data-section="nodule" onclick="navigateTo('nodule')">
+            <span class="footer-btn-icon">🔍</span>
+            Nódulo
+        </button>
+        <button class="footer-btn" data-section="staging" onclick="navigateTo('staging')">
+            <span class="footer-btn-icon">📋</span>
+            Estadio
+        </button>
+        <button class="footer-btn" data-section="biomarkers" onclick="navigateTo('biomarkers')">
+            <span class="footer-btn-icon">🧬</span>
+            Biomarkers
+        </button>
+        <button class="footer-btn" data-section="treatment" onclick="navigateTo('treatment')">
+            <span class="footer-btn-icon">💊</span>
+            Tratamiento
+        </button>
+    </nav>
+
+    <script>
+        // State management
+        let selectedOptions = {};
+
+        // Navigation
+        function navigateTo(sectionId) {
+            // Update sections
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Update nav buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.section === sectionId);
+            });
+            
+            // Update footer buttons
+            document.querySelectorAll('.footer-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.section === sectionId);
+            });
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Nav button clicks
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', () => navigateTo(btn.dataset.section));
+        });
+
+        // Option selection
+        function selectOption(btn) {
+            const group = btn.dataset.group;
+            const value = btn.dataset.value;
+            
+            // Deselect others in group
+            document.querySelectorAll(`[data-group="${group}"]`).forEach(b => {
+                b.classList.remove('selected');
+            });
+            
+            // Select this one
+            btn.classList.add('selected');
+            selectedOptions[group] = value;
+        }
+
+        // Accordion toggle
+        function toggleAccordion(header) {
+            const content = header.nextElementSibling;
+            const arrow = header.querySelector('span:last-child');
+            
+            content.classList.toggle('show');
+            arrow.textContent = content.classList.contains('show') ? '▲' : '▼';
+        }
+
+        // Biomarker details toggle
+        function toggleBiomarker(card) {
+            const details = card.nextElementSibling;
+            const isExpanded = card.classList.contains('expanded');
+            
+            // Close all others
+            document.querySelectorAll('.biomarker-card').forEach(c => c.classList.remove('expanded'));
+            document.querySelectorAll('.biomarker-details').forEach(d => d.classList.remove('show'));
+            
+            if (!isExpanded) {
+                card.classList.add('expanded');
+                details.classList.add('show');
+            }
+        }
+
+        // Nodule evaluation
+        function evaluateNodule() {
+            const type = selectedOptions['nodule-type'];
+            const size = document.getElementById('nodule-size').value;
+            const risk = selectedOptions['risk'];
+            
+            if (!type || !size || !risk) {
+                alert('Por favor, completa todos los campos');
+                return;
+            }
+
+            let recommendation = '';
+            let riskLevel = 'low';
+
+            // Logic based on NCCN/Fleischner guidelines
+            if (type === 'solid') {
+                if (risk === 'low') {
+                    if (size === '<6mm') {
+                        recommendation = `
+                            <div class="risk-indicator low">
+                                <span class="risk-dot"></span>
+                                <span>Riesgo Bajo</span>
+                            </div>
+                            <strong>No requiere seguimiento rutinario</strong>
+                            <p>Nódulos sólidos <6mm en pacientes de bajo riesgo no requieren seguimiento según Fleischner 2017.</p>
+                        `;
+                    } else if (size === '6-8mm') {
+                        recommendation = `
+                            <div class="risk-indicator moderate">
+                                <span class="risk-dot"></span>
+                                <span>Riesgo Moderado</span>
+                            </div>
+                            <strong>TC a los 6-12 meses</strong>
+                            <p>Si estable, considerar TC a los 18-24 meses.</p>
+                        `;
+                        riskLevel = 'moderate';
+                    } else {
+                        recommendation = `
+                            <div class="risk-indicator high">
+                                <span class="risk-dot"></span>
+                                <span>Requiere Evaluación</span>
+                            </div>
+                            <strong>Considerar TC a los 3 meses, PET/CT o biopsia</strong>
+                            <p>Evaluar captación de FDG y características morfológicas. Derivar a equipo multidisciplinar.</p>
+                        `;
+                        riskLevel = 'high';
+                    }
+                } else { // high risk
+                    if (size === '<6mm') {
+                        recommendation = `
+                            <div class="risk-indicator moderate">
+                                <span class="risk-dot"></span>
+                                <span>Seguimiento Opcional</span>
+                            </div>
+                            <strong>TC a los 12 meses (opcional)</strong>
+                            <p>En pacientes de alto riesgo, puede considerarse seguimiento incluso en nódulos <6mm.</p>
+                        `;
+                        riskLevel = 'moderate';
+                    } else if (size === '6-8mm') {
+                        recommendation = `
+                            <div class="risk-indicator moderate">
+                                <span class="risk-dot"></span>
+                                <span>Seguimiento Recomendado</span>
+                            </div>
+                            <strong>TC a los 6-12 meses</strong>
+                            <p>Si estable, repetir TC a los 18-24 meses.</p>
+                        `;
+                        riskLevel = 'moderate';
+                    } else {
+                        recommendation = `
+                            <div class="risk-indicator high">
+                                <span class="risk-dot"></span>
+                                <span>Evaluación Prioritaria</span>
+                            </div>
+                            <strong>Considerar TC a los 3 meses, PET/CT o biopsia</strong>
+                            <p>Alto riesgo de malignidad. Derivar urgente a neumología/oncología.</p>
+                        `;
+                        riskLevel = 'high';
+                    }
+                }
+            } else if (type === 'ground-glass') {
+                if (size === '<6mm') {
+                    recommendation = `
+                        <div class="risk-indicator low">
+                            <span class="risk-dot"></span>
+                            <span>Bajo Riesgo</span>
+                        </div>
+                        <strong>No requiere seguimiento rutinario</strong>
+                        <p>Nódulos ground glass puros <6mm raramente son malignos.</p>
+                    `;
+                } else {
+                    recommendation = `
+                        <div class="risk-indicator moderate">
+                            <span class="risk-dot"></span>
+                            <span>Seguimiento Prolongado</span>
+                        </div>
+                        <strong>TC a los 6-12 meses</strong>
+                        <p>Si estable, TC cada 2 años hasta 5 años. Los nódulos ground glass pueden representar adenocarcinoma in situ de crecimiento lento.</p>
+                    `;
+                    riskLevel = 'moderate';
+                }
+            } else if (type === 'part-solid') {
+                if (size === '<6mm') {
+                    recommendation = `
+                        <div class="risk-indicator low">
+                            <span class="risk-dot"></span>
+                            <span>Bajo Riesgo</span>
+                        </div>
+                        <strong>No requiere seguimiento rutinario</strong>
+                    `;
+                } else {
+                    recommendation = `
+                        <div class="risk-indicator high">
+                            <span class="risk-dot"></span>
+                            <span>Evaluación Necesaria</span>
+                        </div>
+                        <strong>TC a los 3-6 meses</strong>
+                        <p>Si componente sólido ≥6mm, considerar PET/CT o biopsia. Los nódulos part-solid tienen mayor riesgo de malignidad.</p>
+                    `;
+                    riskLevel = 'high';
+                }
+            } else if (type === 'multiple') {
+                recommendation = `
+                    <div class="risk-indicator moderate">
+                        <span class="risk-dot"></span>
+                        <span>Evaluación Multidisciplinar</span>
+                    </div>
+                    <strong>Manejo basado en el nódulo más sospechoso</strong>
+                    <p>Múltiples nódulos requieren evaluación por equipo multidisciplinar. Considerar causas infecciosas, inflamatorias o metástasis. TC a los 3-6 meses.</p>
+                `;
+                riskLevel = 'moderate';
+            }
+
+            document.getElementById('nodule-result').innerHTML = `
+                <div class="result-box ${riskLevel === 'high' ? 'warning' : ''}">
+                    <div class="result-title">
+                        📋 Recomendación de Seguimiento
+                    </div>
+                    <div class="result-text">
+                        ${recommendation}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Stage calculation
+        function calculateStage() {
+            const t = document.getElementById('t-stage').value;
+            const n = document.getElementById('n-stage').value;
+            const m = document.getElementById('m-stage').value;
+
+            if (!t || !n || !m) {
+                document.getElementById('stage-result').innerHTML = '';
+                return;
+            }
+
+            let stage = '';
+            let stageClass = 'tag-teal';
+            let description = '';
+
+            // TNM staging logic (simplified)
+            if (m === 'M1c') {
+                stage = 'IVB';
+                stageClass = 'tag-red';
+                description = 'Enfermedad metastásica múltiple. Tratamiento sistémico. Test molecular obligatorio.';
+            } else if (m === 'M1b') {
+                stage = 'IVA';
+                stageClass = 'tag-red';
+                description = 'Metástasis única extratotácica. Considerar terapia local + sistémica.';
+            } else if (m === 'M1a') {
+                stage = 'IVA';
+                stageClass = 'tag-red';
+                description = 'Nódulo contralateral o derrame. Evaluación de resecabilidad.';
+            } else if (n === 'N3') {
+                stage = t.includes('T3') || t.includes('T4') ? 'IIIC' : 'IIIB';
+                stageClass = 'tag-red';
+                description = 'Enfermedad localmente avanzada. Quimio-RT definitiva + Durvalumab.';
+            } else if (n === 'N2') {
+                if (t === 'T4') {
+                    stage = 'IIIB';
+                    stageClass = 'tag-red';
+                } else if (t === 'T3') {
+                    stage = 'IIIB';
+                    stageClass = 'tag-orange';
+                } else {
+                    stage = 'IIIA';
+                    stageClass = 'tag-orange';
+                }
+                description = 'Evaluación multidisciplinar. Considerar neoadyuvancia o quimio-RT.';
+            } else if (n === 'N1') {
+                if (t === 'T4') {
+                    stage = 'IIIA';
+                    stageClass = 'tag-orange';
+                } else if (t === 'T3') {
+                    stage = 'IIIA';
+                    stageClass = 'tag-orange';
+                } else {
+                    stage = 'IIB';
+                    stageClass = 'tag-blue';
+                }
+                description = 'Cirugía + linfadenectomía + quimioterapia adyuvante.';
+            } else { // N0
+                if (t === 'T4') {
+                    stage = 'IIIA';
+                    stageClass = 'tag-orange';
+                    description = 'Evaluación de resecabilidad. Posible neoadyuvancia.';
+                } else if (t === 'T3') {
+                    stage = 'IIB';
+                    stageClass = 'tag-blue';
+                    description = 'Cirugía + quimioterapia adyuvante.';
+                } else if (t === 'T2b') {
+                    stage = 'IIA';
+                    stageClass = 'tag-blue';
+                    description = 'Cirugía. Considerar quimio adyuvante.';
+                } else if (t === 'T2a') {
+                    stage = 'IB';
+                    stageClass = 'tag-blue';
+                    description = 'Cirugía. Quimio adyuvante según factores de riesgo.';
+                } else if (t === 'T1c') {
+                    stage = 'IA3';
+                    stageClass = 'tag-teal';
+                    description = 'Cirugía con intención curativa. Excelente pronóstico.';
+                } else if (t === 'T1b') {
+                    stage = 'IA2';
+                    stageClass = 'tag-teal';
+                    description = 'Cirugía con intención curativa.';
+                } else {
+                    stage = 'IA1';
+                    stageClass = 'tag-teal';
+                    description = 'Cirugía con intención curativa. Mejor pronóstico.';
+                }
+            }
+
+            document.getElementById('stage-result').innerHTML = `
+                <div class="result-box">
+                    <div class="result-title">
+                        <span class="tag ${stageClass}" style="font-size: 16px;">Estadio ${stage}</span>
+                    </div>
+                    <div class="result-text">
+                        <strong>TNM:</strong> ${t}, ${n}, ${m}<br><br>
+                        ${description}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Treatment algorithms
+        function showTreatment() {
+            const stage = document.getElementById('treatment-stage').value;
+            let content = '';
+
+            switch(stage) {
+                case 'IA':
+                    content = `
+                        <div class="flowchart">
+                            <div class="flow-step">
+                                <div class="flow-step-title">Evaluación Preoperatoria</div>
+                                <div class="flow-step-text">
+                                    • PFTs<br>
+                                    • PET/CT<br>
+                                    • Evaluación mediastínica (opcional si periférico <3cm)<br>
+                                    • Broncoscopia intraoperatoria
+                                </div>
+                            </div>
+                            <div class="flow-step">
+                                <div class="flow-step-title">Tratamiento</div>
+                                <div class="flow-branch">
+                                    <div class="flow-branch-item positive">
+                                        <strong>Operable</strong>
+                                        <p style="font-size: 11px;">Resección + linfadenectomía</p>
+                                    </div>
+                                    <div class="flow-branch-item negative">
+                                        <strong>Inoperable</strong>
+                                        <p style="font-size: 11px;">SABR (preferido)</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flow-step">
+                                <div class="flow-step-title">Post-Cirugía</div>
+                                <div class="flow-step-text">
+                                    • R0: Observación<br>
+                                    • R1/R2: Reresección o RT
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    break;
+                case 'IB-II':
+                    content = `
+                        <div class="flowchart">
+                            <div class="flow-step">
+                                <div class="flow-step-title">Evaluación</div>
+                                <div class="flow-step-text">
+                                    • PET/CT + RM cerebral (estadio II)<br>
+                                    • Evaluación mediastínica patológica<br>
+                                    • Evaluar terapia perioperatoria
+                                </div>
+                            </div>
+                            <div class="flow-step">
+                                <div class="flow-step-title">Tratamiento Inicial</div>
+                                <div class="flow-step-text">
+                                    <strong>Operable con N0-N1:</strong><br>
+                                    Considerar neoadyuvancia (Nivo + QT si ≥4cm/N+) → Cirugía
+                                </div>
+                            </div>
+                            <div class="flow-step">
+                                <div class="flow-step-title">Adyuvancia</div>
+                                <div class="flow-step-text">
+                                    • <strong>EGFR+:</strong> QT → Osimertinib x 3 años<br>
+                                    • <strong>PD-L1 ≥1%:</strong> QT → Atezolizumab x 1 año<br>
+                                    • <strong>Otros:</strong> QT → Pembrolizumab x 1 año<br>
+                                    • <strong>Alto riesgo IB:</strong> Considerar QT adyuvante
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    break;
+                case 'IIIA':
+                    content = `
+                        <div class="flowchart">
+                            <div class="flow-step">
+                                <div class="flow-step-title">Evaluación Multidisciplinar Obligatoria</div>
+                                <div class="flow-step-text">
+                                    • Confirmación patológica N2<br>
+                                    • RM cerebral<br>
+                                    • Test molecular (EGFR, ALK) + PD-L1
+                                </div>
+                            </div>
+                            <div class="flow-step">
+                                <div class="flow-step-title">Opciones de Tratamiento</div>
+                                <div class="flow-branch">
+                                    <div class="flow-branch-item positive">
+                                        <strong>Resecable</strong>
+                                        <p style="font-size: 11px;">Neoadyuvancia → Cirugía → Adyuvancia</p>
+                                    </div>
+                                    <div class="flow-branch-item negative">
+                                        <strong>No Resecable</strong>
+                                        <p style="font-size: 11px;">Quimio-RT definitiva</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flow-step">
+                                <div class="flow-step-title">Post Quimio-RT Definitiva</div>
+                                <div class="flow-step-text">
+                                    Durvalumab consolidación x 1 año (Cat. 1)<br>
+                                    <span style="color: var(--warning); font-size: 12px;">Si no hay progresión tras QT-RT y sin contraindicaciones</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    break;
+                case 'IIIB-C':
+                    content = `
+                        <div class="flowchart">
+                            <div class="flow-step">
+                                <div class="flow-step-title">Confirmación N3</div>
+                                <div class="flow-step-text">
+                                    Mediastinoscopia, EBUS, EUS, o biopsia supraclavicular
+                                </div>
+                            </div>
+                            <div class="flow-step">
+                                <div class="flow-step-title">Tratamiento Estándar</div>
+                                <div class="flow-step-text">
+                                    <strong>Quimio-Radioterapia Concurrente Definitiva</strong> (Cat. 1)<br>
+                                    • Cisplatino/Carboplatino + Etoposido/Paclitaxel<br>
+                                    • RT 60-66 Gy
+                                </div>
+                            </div>
+                            <div class="flow-step">
+                                <div class="flow-step-title">Consolidación</div>
+                                <div class="flow-step-text">
+                                    <strong>Durvalumab x 1 año</strong> (Cat. 1)<br>
+                                    Iniciar 1-42 días post QT-RT si no progresión
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    break;
+                case 'IV':
+                    content = `
+                        <div class="flowchart">
+                            <div class="flow-step">
+                                <div class="flow-step-title">Testing Obligatorio</div>
+                                <div class="flow-step-text">
+                                    <strong>Panel Molecular Completo:</strong><br>
+                                    EGFR, ALK, ROS1, BRAF, KRAS, MET, RET, NTRK, HER2<br>
+                                    <strong>PD-L1</strong> (Cat. 1)
+                                </div>
+                            </div>
+                            <div class="flow-step">
+                                <div class="flow-step-title">Selección de Tratamiento</div>
+                                <div class="flow-branch">
+                                    <div class="flow-branch-item positive">
+                                        <strong>Driver+</strong>
+                                        <p style="font-size: 11px;">Terapia dirigida según biomarcador</p>
+                                    </div>
+                                    <div class="flow-branch-item">
+                                        <strong>Driver-</strong>
+                                        <p style="font-size: 11px;">Quimio ± Inmunoterapia según PD-L1</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flow-step">
+                                <div class="flow-step-title">Oligometástasis</div>
+                                <div class="flow-step-text">
+                                    Si 1-5 sitios limitados, considerar terapia local (SABR, cirugía) + sistémica
+                                </div>
+                            </div>
+                            <div class="flow-step" style="margin-bottom: 0;">
+                                <div class="flow-step-title">Cuidados de Soporte</div>
+                                <div class="flow-step-text">
+                                    Integrar cuidados paliativos desde el diagnóstico<br>
+                                    Mejoría en calidad de vida y supervivencia
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    break;
+                default:
+                    content = '<p style="color: var(--text-dim); text-align: center; padding: 20px;">Selecciona un estadio para ver el algoritmo de tratamiento</p>';
+            }
+
+            document.getElementById('treatment-content').innerHTML = content;
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set initial treatment content
+            showTreatment();
+        });
+    </script>
+</body>
+</html>
